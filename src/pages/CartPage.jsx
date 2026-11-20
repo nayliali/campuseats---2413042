@@ -1,3 +1,5 @@
+//useNavigate -> for navigation
+
 import { useNavigate } from 'react-router'
 import { useCart } from '../hooks/useCart.js'
 import CartItem from '../components/CartItem.jsx'

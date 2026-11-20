@@ -1,4 +1,4 @@
-import { useLocalStorage } from '../hooks/useLocalStorage.js'
+import { useLocalStorage } from '../hooks/useLocalStorage.js' // custom hook to store sort preference in local storage
 import MenuItemCard from './MenuItemCard.jsx'
 import { useCart } from '../hooks/useCart.js'
 
@@ -12,7 +12,7 @@ function MenuList({ items }) {
 
     const sortedItems = [...items].sort((a,b) => {
         if(sortBy === 'price-low') {
-            return a.price - b.price //lwest price first
+            return a.price - b.price //lowest price first
         }
         if(sortBy === 'price-high') {
             return b.price - a.price //highest price first

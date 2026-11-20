@@ -1,10 +1,14 @@
 // One row in the cart. It shows data and reports clicks upward; it owns no state.
+//{ } for variables retur from json (vendors.json)
+//className = " " -> style class from css file, muted -> make txt grey / subtle
+//<li> list item, <p> paragraph, <span> inline text
+
 function CartItem({ line, onChangeQty, onRemove }) {
     const { item, qty } = line
     return (
         <li className="cart-line">
             <div>
-                <p className="cart-name">{item.name}</p>
+                <p className="cart-name">{item.name}</p> 
                 <p className="muted">RM {item.price.toFixed(2)} each</p>
             </div>
 

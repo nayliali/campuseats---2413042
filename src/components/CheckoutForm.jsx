@@ -1,8 +1,11 @@
+
 import { useState } from 'react'
 
 const MAHALLAHS = ['Ali', 'Aminah', 'Faruq', 'Asiah', 'Bilal', 'Hafsa', 'Uthman','Zubair', 'Maryam', 'Ruqayyah', 'Safiyyah']
 
 // A plain function: values in, errors object out. Empty object = valid.
+//to validate input from user, if not valid, return error message
+//trim - removes whitespace from both ends of a string. It does not affect the original string.
 function validate(values) {
     const errors = {}
     if (values.name.trim().length < 3) errors.name = 'Enter your name (at least 3 characters).'
@@ -12,12 +15,13 @@ function validate(values) {
     return errors
 }
 
+//onPlaceOrder - props from CartPage, passed down to CheckoutForm, called when form is submitted and valid
 function CheckoutForm({ onPlaceOrder }) {
-    const [values, setValues] = useState({ name: '', mahallah: '', pickupTime: '' })
-    const [errors, setErrors] = useState({})
+    const [values, setValues] = useState({ name: '', mahallah: '', pickupTime: '' }) // form values, initially empty
+    const [errors, setErrors] = useState({}) //validation errors, if any. Empty object = valid.
     // One handler for every input: the input's name matches a key in values.
     function handleChange(event) {
-    const { name, value } = event.target
+    const { name, value } = event.target //DOM input that fired the change event. name = "name" or "mahallah" or "pickupTime", value = whatever the user typed or selected
     setValues((prev) => ({ ...prev, [name]: value }))
  }
 
@@ -26,10 +30,11 @@ function CheckoutForm({ onPlaceOrder }) {
     const found = validate(values)
     setErrors(found)
     if (Object.keys(found).length === 0) {
-        onPlaceOrder(values)
+        onPlaceOrder(values) // call the prop function to place the order, passing the form values
     }
  }
 
+ //JSX for the form
  return (
     <form className="card form" onSubmit={handleSubmit} noValidate>
         <h3>Checkout</h3>

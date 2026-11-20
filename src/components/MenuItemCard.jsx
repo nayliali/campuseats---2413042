@@ -1,7 +1,9 @@
+//thumb -> displays the first letter of the item name as a thumbnail.
+
 function MenuItemCard({ item, onAdd }) {
     return (
         <article className="card menu-card">
-            <div className="thumb" aria-hidden="true">{item.name.charAt(0)}</div>
+            <div className="thumb" aria-hidden="true">{item.name.charAt(0)}</div> 
             <p className="tag">{item.category}</p>
             <h3>{item.name}</h3>
             <p className="muted">{item.description}</p>

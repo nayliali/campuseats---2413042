@@ -1,3 +1,6 @@
+//link -> for back to vendors page
+//useParams -> to get the id of the vendor from the url
+
 import { Link, useParams } from 'react-router'
 import { useVendors } from '../hooks/useVendors.js'
 import MenuList from '../components/MenuList.jsx'

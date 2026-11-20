@@ -1,3 +1,5 @@
+//useContext -> react hook for reading context values
+
 import { useContext } from 'react'
 import { CartContext } from '../context/cart-context.js'
 

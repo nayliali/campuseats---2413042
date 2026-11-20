@@ -1,5 +1,6 @@
-import { Link } from 'react-router'
+//link navigates without a full page reload
 
+import { Link } from 'react-router'
 
 function VendorCard({ vendor, isSelected, onSelect }) {
  return (

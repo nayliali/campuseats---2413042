@@ -1,3 +1,6 @@
+//useEffect-> for the writing to local storage when the value changes, set item in local storage with the key and value
+//useState -> for the state of the value in local storage, get the initial value from local storage or use the initialValue if not found
+
 import { useEffect, useState } from 'react'
 
 export function useLocalStorage(key, initialValue) {

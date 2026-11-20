@@ -1,3 +1,5 @@
+//useEffect to run the fetch
+
 import { useEffect, useState } from 'react'
 
 export function useVendors() {
