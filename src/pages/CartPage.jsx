@@ -1,17 +1,28 @@
 //useNavigate -> for navigation
 
+import { useState } from 'react'
+import { useAuth } from '../hooks/useAuth.js'
+import { placeOrders } from '../services/orders.js'
 import { useNavigate } from 'react-router'
 import { useCart } from '../hooks/useCart.js'
 import CartItem from '../components/CartItem.jsx'
 import CheckoutForm from '../components/CheckoutForm.jsx'
 
 function CartPage() {
-    const { cart, total, changeQty, removeFromCart, placeOrder } = useCart()
+    const { cart, total, changeQty, removeFromCart, clearCart } = useCart()
+    const { user } = useAuth()
+    const [error, setError] = useState('')
     const navigate = useNavigate()
 
-    function handlePlaceOrder(details) {
-        placeOrder(details)
-        navigate('/orders') // change page from code
+    async function handlePlaceOrder(details) {
+        setError('')
+        try {
+            await placeOrders(user, cart, details)
+            clearCart()
+            navigate('/orders')
+        }catch (err) {
+            setError(`Could not place the order: ${err.message}`)
+        }
     }
 
     if (cart.length === 0) {
@@ -26,6 +37,9 @@ function CartPage() {
     return (
         <section>
             <h2 className="section-title">Your cart</h2>
+
+            {/*Error message display*/}
+            {error && <p className = "field-error" role = "alert"> {error}</p>}
             <div className="cart-layout">
                 <div className="card">
                     <ul className="cart-list">
@@ -40,7 +54,7 @@ function CartPage() {
                     </ul>
                     <p className="cart-total">Total: RM {total.toFixed(2)}</p>
                 </div>
-                <CheckoutForm onPlaceOrder={handlePlaceOrder} />
+                <CheckoutForm defaultName = {user?.displayName ?? '' } onPlaceOrder={handlePlaceOrder} />
             </div>
         </section>
     )

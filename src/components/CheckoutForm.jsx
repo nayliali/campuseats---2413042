@@ -16,8 +16,8 @@ function validate(values) {
 }
 
 //onPlaceOrder - props from CartPage, passed down to CheckoutForm, called when form is submitted and valid
-function CheckoutForm({ onPlaceOrder }) {
-    const [values, setValues] = useState({ name: '', mahallah: '', pickupTime: '' }) // form values, initially empty
+function CheckoutForm({ defaultName = '', onPlaceOrder }) {
+    const [values, setValues] = useState({ name: defaultName, mahallah: '', pickupTime: '' }) // form values, initially empty
     const [errors, setErrors] = useState({}) //validation errors, if any. Empty object = valid.
     // One handler for every input: the input's name matches a key in values.
     function handleChange(event) {
