@@ -2,11 +2,13 @@
 import { db }from '../firebase.js'
 import { collection, doc, onSnapshot, query, where, serverTimestamp, writeBatch, updateDoc, deleteDoc } from 'firebase/firestore'
 
+export const STATUSES = ['Received', 'Preparing', 'Ready', 'Collected']
+
 //one order per vendor in the cart, all in a single batch.
 export async function placeOrders(user, cart, details) {
     const byVendor = new Map()
     for ( const line of cart) {
-        const lines = byVendor.get(line.item.vendrId) ?? []
+        const lines = byVendor.get(line.item.vendorId) ?? []
         byVendor.set(line.item.vendorId, [...lines, line])
     }
 
@@ -19,6 +21,7 @@ export async function placeOrders(user, cart, details) {
             mahallah: details.mahallah,
             pickupTime: details.pickupTime,
             vendorId, 
+            vendorOwnerUid: lines[0].item.vendorOwnerUid ?? null,
             vendorName: lines[0].item.vendorName,
             items: lines.map(({ item, qty }) => ({ itemId: item.id, name: item.name, price: item.price, qty })),
             total: lines.reduce((sum, { item, qty }) => sum + item.price * qty, 0),
@@ -41,11 +44,24 @@ export function subscribeToMyOrders(uid, onData, onError) {
             const orders = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }))
 
             //newest first; sorted here because where() + orderBy() on another field needs an index
-            orders.sort((a, b) => (b.createdAt?.toMilis?.() ?? Date.now()) - (a.createdAt?.toMilis?.() ?? Date.now()))
+            orders.sort((a, b) => (b.createdAt?.toMillis?.() ?? Date.now()) - (a.createdAt?.toMillis?.() ?? Date.now()))
             onData(orders)
         },
         onError,
     )
+}
+
+export function subscribeToVendorOrders(ownerUid, onData, onError) {
+    const q = query(collection(db, 'orders'), where('vendorOwnerUid', '==', ownerUid))
+    return onSnapshot(
+        q, 
+        (s) => onData(s.docs.map((d) => ({ id: d.id, ...d.data() }))),
+        onError
+    )
+}
+
+export function updateOrderStatus(orderId, status) {
+    return updateDoc(doc(db, 'orders', orderId), { status })
 }
 
 //update: change one field. the other fields of the order stay as they are
