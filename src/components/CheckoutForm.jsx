@@ -1,19 +1,13 @@
 
 import { useState } from 'react'
+import { validateCheckout } from '../validation.js'
 
 const MAHALLAHS = ['Ali', 'Aminah', 'Faruq', 'Asiah', 'Bilal', 'Hafsa', 'Uthman','Zubair', 'Maryam', 'Ruqayyah', 'Safiyyah']
 
 // A plain function: values in, errors object out. Empty object = valid.
 //to validate input from user, if not valid, return error message
 //trim - removes whitespace from both ends of a string. It does not affect the original string.
-function validate(values) {
-    const errors = {}
-    if (values.name.trim().length < 3) errors.name = 'Enter your name (at least 3 characters).'
-    if (!values.mahallah) errors.mahallah = 'Please select a mahallah.'
-    if (!values.pickupTime) errors.pickupTime = 'Please select a pickup time.'
-    if (values.pickupTime < '07:00' || values.pickupTime > '22:00') errors.pickupTime = 'Pickup time must be between 07:00 a.m. and 22:00 p.m.'
-    return errors
-}
+
 
 //onPlaceOrder - props from CartPage, passed down to CheckoutForm, called when form is submitted and valid
 function CheckoutForm({ defaultName = '', onPlaceOrder }) {
@@ -27,7 +21,7 @@ function CheckoutForm({ defaultName = '', onPlaceOrder }) {
 
  function handleSubmit(event) {
     event.preventDefault() // stop the page reloading
-    const found = validate(values)
+    const found = validateCheckout(values)
     setErrors(found)
     if (Object.keys(found).length === 0) {
         onPlaceOrder(values) // call the prop function to place the order, passing the form values

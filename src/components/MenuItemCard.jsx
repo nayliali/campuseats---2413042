@@ -1,4 +1,5 @@
 //thumb -> displays the first letter of the item name as a thumbnail.
+import { memo } from 'react'
 
 function MenuItemCard({ item, onAdd }) {
     return (
@@ -14,4 +15,4 @@ function MenuItemCard({ item, onAdd }) {
         </article>
     )
 }
-export default MenuItemCard
+export default memo(MenuItemCard)
