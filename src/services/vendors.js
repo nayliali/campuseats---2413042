@@ -21,7 +21,7 @@ export function subscribeToVendor(vendorId, onData, onError) {
 
 export function subscribeToMyVendor(uid, onData, onError) {
     const q = query(collection(db, 'vendors'), where('ownerUid', '==', uid))
-    return onSnapshot(q, (s) => onData(list(s)), onError)
+    return onSnapshot(q, (s) => onData(list(s)[0] ?? null), onError) // <--- returns one object or null
 }
 
 export function subscribeToPendingVendors(onData, onError) {

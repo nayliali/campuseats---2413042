@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useSubscription } from '../hooks/useSubscription.js'
 import { subscribeToMenu, addMenuItem, setItemAvailable, deleteMenuItem } from '../services/vendors.js'
 
-const EMPTY = { name: '', description: '', price: '', category: '', photoUrl: '' }
+const EMPTY = { name: '', description: '', price: '', category: '', photoUrl: '', popularity: 0}
 
 function MenuManager({ vendorId }) {
     const { data: menu } = useSubscription(subscribeToMenu, [vendorId], [])
@@ -18,7 +18,8 @@ function MenuManager({ vendorId }) {
         }
         setError('')
         try { 
-            await addMenuItem(vendorId, { ...values, name: values.name.trim(),price }); setValues(EMPTY) 
+            const popularity = Number(values.popularity) || 0; // Ensure it's a number
+            await addMenuItem(vendorId, { ...values, name: values.name.trim(), price, popularity }); setValues(EMPTY)
         } catch (err) { 
             setError(err.message) 
         }
@@ -46,6 +47,16 @@ function MenuManager({ vendorId }) {
                     <input key={f} name={f} placeholder={f === 'photoUrl' ? 'Photo link(optional)' : f}
                     type={f === 'price' ? 'number' : 'text'} value={values[f]} onChange={handleChange} />
             ))}
+
+                <label htmlFor="popularity">Popularity</label>
+                <input 
+                    id="popularity"
+                    name="popularity" 
+                    type="number" 
+                    placeholder="e.g., 10"
+                    value={values.popularity} 
+                    onChange={handleChange} 
+                />
 
                 {error && <p className="field-error" role="alert">{error}</p>}
                 <button type="submit" className="btn">Add item</button>

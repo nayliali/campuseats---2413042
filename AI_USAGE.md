@@ -3,6 +3,9 @@
 Using AI never costs marks; a vague or missing log does.
 Add a new section every week, before you tag. Did not use AI? Write "None" under Tool(s).
 
+- Tool(s): 
+Deepseek
+
 ## Week 1
 - None
 
@@ -40,5 +43,28 @@ Deepseek
     1.  AI assume that the number badge does not appeared because of CSS bug. Actually its an error in the Header.jsx. 
         I fixed it by add "{count}" in the <span> tag.
 
+## Week 5
+- What I asked for:
+    1. Fixing routing error like RoleRoute is not defined.
 
+- What I kept, changed or rejected, and why:
+    1. I modified my existing ProtectedRoute component to aaccept aroles prop. This kept my codebase cleaner and avoided repeating the same routing logic.
+
+
+- One thing the AI got wrong and how I fixed it:
+    1.  AI used firebaseUser.isAnonymous instead of firebaseUser.uid as the document ID for the firestore query
+
+## Week 6
+-None
+
+## Week 7
+- What I asked for:
+    1. Fixing routing error like RoleRoute is not defined.
+
+- What I kept, changed or rejected, and why:
+    1. I modified my existing ProtectedRoute component to aaccept aroles prop. This kept my codebase cleaner and avoided repeating the same routing logic.
+
+
+- One thing the AI got wrong and how I fixed it:
+    1.  AI used firebaseUser.isAnonymous instead of firebaseUser.uid as the document ID for the firestore query
 

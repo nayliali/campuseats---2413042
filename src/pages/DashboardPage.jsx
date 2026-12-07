@@ -19,7 +19,7 @@ function DashboardPage() {
             <h2 className="section-title">{vendor.name} dashboard</h2>
             
             <label><input type="checkbox" checked={vendor.isOpen}
-                onChange={(e) => setVendorOpen(vendor.id, e.target.checked)} /> Opennow
+                onChange={(e) => setVendorOpen(vendor.id, e.target.checked)} /> Open now
             </label>
 
             <VendorOrders ownerUid={user.uid} />

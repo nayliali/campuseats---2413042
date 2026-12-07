@@ -1,6 +1,7 @@
 import { useLocalStorage } from '../hooks/useLocalStorage.js' // custom hook to store sort preference in local storage
 import MenuItemCard from './MenuItemCard.jsx'
 import { useCart } from '../hooks/useCart.js'
+import { sortItems } from '../features.js'
 
 function MenuList({ items }) { 
     const { addToCart } = useCart()
@@ -10,19 +11,9 @@ function MenuList({ items }) {
         return <p className="muted">No items on this menu yet.</p>
     }
 
-    const sortedItems = [...items].sort((a,b) => {
-        if(sortBy === 'price-low') {
-            return a.price - b.price //lowest price first
-        }
-        if(sortBy === 'price-high') {
-            return b.price - a.price //highest price first
-        }
-        if(sortBy === 'popular') {
-            return (b.popular === true ? 1 :0) - (a.popular === true ? 1 :0)
-        }
-        return 0 // default
-
-    })
+    const sortedItems = useMemo(() => {
+        return sortItems(items, sortBy)
+    }, [items, sortBy])
 
     return (
         //sort dropdown 
