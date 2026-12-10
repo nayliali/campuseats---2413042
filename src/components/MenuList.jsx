@@ -2,18 +2,20 @@ import { useLocalStorage } from '../hooks/useLocalStorage.js' // custom hook to 
 import MenuItemCard from './MenuItemCard.jsx'
 import { useCart } from '../hooks/useCart.js'
 import { sortItems } from '../features.js'
+import { useMemo } from 'react'
 
 function MenuList({ items }) { 
     const { addToCart } = useCart()
     const [sortBy, setSortBy] = useLocalStorage('sortBy', 'default')
 
-    if (items.length === 0) {
-        return <p className="muted">No items on this menu yet.</p>
-    }
-
     const sortedItems = useMemo(() => {
         return sortItems(items, sortBy)
     }, [items, sortBy])
+
+    
+    if (items.length === 0) {
+        return <p className="muted">No items on this menu yet.</p>
+    }
 
     return (
         //sort dropdown 

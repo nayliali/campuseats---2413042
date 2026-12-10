@@ -17,52 +17,66 @@ service cloud.firestore {
     }
 
     match /vendors/{vendorId} {
-        allow read: if resource.data.approved == true || isAdmin()
-        || (signedIn() && resource.data.ownerUid == request.auth.uid);
-        allow create: if isAdmin() || (signedIn() && request.resource.data.ownerUid == request.auth.uid
-        && request.resource.data.approved == false);
-        allow update: if isAdmin() || (signedIn() && resource.data.ownerUid == request.auth.uid
-        && request.resource.data.approved == resource.data.approved
-        && request.resource.data.ownerUid == resource.data.ownerUid);
+        allow read: if resource.data.approved == true || isAdmin() || (signedIn() && resource.data.ownerUid == request.auth.uid);
+        allow create: if isAdmin() || (signedIn() && request.resource.data.ownerUid == request.auth.uid && request.resource.data.approved == false);
+        allow update: if isAdmin() || (signedIn() && resource.data.ownerUid == request.auth.uid 
+            && request.resource.data.approved == resource.data.approved
+            && request.resource.data.ownerUid == resource.data.ownerUid);
         allow delete: if isAdmin();
 
     match /menu/{itemId} {
         allow read: if true;
-        allow write: if isAdmin() || (signedIn() && vendorOwner(vendorId) == request.auth.uid);
-        }
+
+        allow create: if
+        (isAdmin() || (signedIn() && vendorOwner(vendorId) == request.auth.uid))
+        && request.resource.data.popularity is int
+        && request.resource.data.popularity >= 1
+        && request.resource.data.popularity <= 100;
+
+        allow update: if
+        (isAdmin() || (signedIn() && vendorOwner(vendorId) == request.auth.uid))
+        && (
+            !request.resource.data.diff(resource.data)
+            .affectedKeys().hasAny(['popularity']) ||
+            (
+                && request.resource.data.popularity is int
+                && request.resource.data.popularity >= 1
+                && request.resource.data.popularity <= 100   
+            )
+        );
+
+        allow delete: if
+        isAdmin() || (signedIn() && vendorOwner(vendorId) == request.auth.uid);
     }
+        }
 
 
     match /orders/{orderId} {
         allow read: if signedIn() && (resource.data.studentUid == request.auth.uid
             || resource.data.vendorOwnerUid == request.auth.uid || isAdmin());
 
-        // TODO 4 (create): signed in, AND studentUid == request.auth.uid,
-        // AND status == 'Received', AND vendorOwnerUid == vendorOwner(request.resource.data.vendorId)
+
         allow create: if signedIn() 
             && request.resource.data.studentUid == request.auth.uid
             && request.resource.data.status == 'Received'
-            && request.resource.data.vendorOwnerUid == vendorOwner(request.resource.data.vendorId);
+            && request.resource.data.vendorOwnerUid 
+                == vendorOwner(request.resource.data.vendorId);
 
-        // TODO 5 (update): signed in, AND resource.data.vendorOwnerUid == request.auth.uid,
-        // AND only the status field changes:
-        // request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status'])
+
         allow update: if signedIn() 
             && resource.data.vendorOwnerUid == request.auth.uid
-            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status']);
+            && request.resource.data.diff(resource.data)
+                .affectedKeys().hasOnly(['status']);
 
-        // TODO 6 (Week 6 B5, the student's own Update and Delete): signed in,
-        // AND resource.data.studentUid == request.auth.uid,
-        // AND resource.data.status == 'Received'
-        // update: only pickupTime may change (use diff(...).affectedKeys().hasOnly([...]))
         allow update: if signedIn() 
             && resource.data.studentUid == request.auth.uid
             && resource.data.status == 'Received'
-            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['pickupTime']);
+            && request.resource.data.diff(resource.data)
+                .affectedKeys().hasOnly(['pickupTime']);
 
         allow delete: if signedIn() 
             && resource.data.studentUid == request.auth.uid
             && resource.data.status == 'Received';
-    }
+        }
     }
 }
